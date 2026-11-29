@@ -101,7 +101,7 @@
   var q6opts = (window.QUIZ.questions.filter(function (q) { return q.id === "q6"; })[0] || { options: [] }).options;
   var chosen = a.q6.map(function (i) { return q6opts[i] && q6opts[i].label; }).filter(Boolean);
   var recap = [
-    ["מבנה גוף", bodyKey ? bodyKey.replace("-", "/") : "עוד לא הוגדר"],
+    ["מבנה גוף", bodyKey ? bodyKey.replace("-", "/") : "נדייק בהמשך"],
     ["סגנון", chosen.length ? chosen.join(" ו") : "עוד לא נבחר"],
     ["תת־גוון", a.q3 === 0 ? "חם" : a.q3 === 1 ? "קר" : "עוד לא ברור"],
     ["קונטרסט", a.q5 === 0 ? "בולט" : a.q5 === 1 ? "עדין" : "עוד לא ברור"]
