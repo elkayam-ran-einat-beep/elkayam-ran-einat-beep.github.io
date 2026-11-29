@@ -97,6 +97,20 @@
     el("h1", { text: "מפת הסטייל האישית שלך" })
   ]));
 
+  /* ---------- מה ענית: חזרה על מה שנבחר ---------- */
+  var q6opts = (window.QUIZ.questions.filter(function (q) { return q.id === "q6"; })[0] || { options: [] }).options;
+  var chosen = a.q6.map(function (i) { return q6opts[i] && q6opts[i].label; }).filter(Boolean);
+  var recap = [
+    ["מבנה גוף", bodyKey ? bodyKey.replace("-", "/") : "עוד לא הוגדר"],
+    ["סגנון", chosen.length ? chosen.join(" ו") : "עוד לא נבחר"],
+    ["תת־גוון", a.q3 === 0 ? "חם" : a.q3 === 1 ? "קר" : "עוד לא ברור"],
+    ["קונטרסט", a.q5 === 0 ? "בולט" : a.q5 === 1 ? "עדין" : "עוד לא ברור"]
+  ];
+  root.appendChild(el("section", { class: "recap" }, [
+    el("p", { class: "recap-lead", text: "מה שענית בשאלון" }),
+    el("dl", {}, recap.map(function (r) { return el("div", {}, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]); }))
+  ]));
+
   var figImg = bodyKey ? el("img", { class: "bodyfig", src: "img/bodies/" + bodyKey + ".png", alt: "איור של מבנה גוף " + bodyKey }) : null;
   root.appendChild(el("section", { class: "row two" }, [
     el("div", { class: "cell" }, [el("h2", { text: bodyTitle }), body ? el("p", { class: "sub", text: body.title }) : null, el("p", { text: bodyText })]),
