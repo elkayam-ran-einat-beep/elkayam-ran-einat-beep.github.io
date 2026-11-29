@@ -123,13 +123,19 @@
 
   root.appendChild(el("section", { class: "row looks" }, [
     el("h2", {}, ["שלושה שילובי גזרות שכדאי לך לנסות ", el("span", { class: "h2note", text: "(התאימי לסטייל ולצבעים שלך)" })]),
-    el("div", { class: "strip" }, looks.map(function (l, i) {
+    el("div", { class: "strip", id: "strip" }, looks.map(function (l, i) {
       return el("figure", { class: "look" }, [
         el("img", { src: "img/" + (modest ? "looks-modest" : "looks") + "/" + lookKey + "_" + (i + 1) + ".jpg", alt: l.t + ". " + l.d, loading: "lazy" }),
         el("figcaption", {}, [el("strong", { text: (i + 1) + ". " + l.t }), el("span", { text: l.d })])
       ]);
-    }))
+    })),
+    el("p", { class: "swipe", id: "swipe" }, ["החליקי שמאלה ", el("span", { class: "arrow", text: "←" })])
   ]));
+  var stripEl = document.getElementById("strip");
+  stripEl.addEventListener("scroll", function () {
+    var h = document.getElementById("swipe");
+    if (h && Math.abs(stripEl.scrollLeft) > 24) h.classList.add("gone");
+  }, { passive: true });
 
   root.appendChild(el("section", { class: "row two colors" }, [
     el("div", { class: "cell" }, [
