@@ -112,7 +112,7 @@
   ]));
 
   var figImg = bodyKey ? el("img", { class: "bodyfig", src: "img/bodies/" + bodyKey + ".png", alt: "איור של מבנה גוף " + bodyKey }) : null;
-  root.appendChild(el("section", { class: "row two" }, [
+  root.appendChild(el("section", { class: "row two" + (figImg ? " bodyrow" : "") }, [
     el("div", { class: "cell" }, [el("h2", { text: bodyTitle }), body ? el("p", { class: "sub", text: body.title }) : null, el("p", { text: bodyText })]),
     figImg ? el("div", { class: "figcell" }, [figImg]) : null,
     el("div", { class: "cell" }, ((form || styles.length)

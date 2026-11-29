@@ -120,3 +120,13 @@ p { margin: 0 0 10px; }
 .recap dt { color: var(--soft); font-size: 14.5px; }
 .recap dd { margin: 0; font-family: "Heebo", sans-serif; font-weight: 400; color: var(--bordo); font-size: 19px; }
 @media (min-width: 700px) { .recap dl { grid-template-columns: repeat(4, 1fr); } }
+
+/* בטלפון: מבנה הגוף בחצי מסך. הטקסט בטור צר מימין, האיור הגדול משמאל, והסטייל מתחת ברוחב מלא */
+@media (max-width: 699px) {
+  .bodyrow { grid-template-columns: 1fr 1fr; gap: 10px 14px; align-items: center; }
+  .bodyrow > .cell:last-child { grid-column: 1 / -1; padding-top: 14px; }
+  .bodyrow > .cell:first-child h2 { font-size: 21px; }
+  .bodyrow > .cell:first-child .sub { font-size: 16px; }
+  .bodyrow > .cell:first-child p:not(.sub) { font-size: 15px; line-height: 1.55; }
+  .bodyrow .bodyfig { height: auto; width: 100%; max-height: 460px; object-fit: contain; }
+}
