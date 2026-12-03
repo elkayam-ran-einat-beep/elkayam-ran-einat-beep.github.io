@@ -218,7 +218,7 @@
     kids.push(el("div", { class: "insta" }, [
       el("p", { text: p.insta }),
       el("a", { class: "cta insta-btn", href: p.instaUrl, target: "_blank", rel: "noopener",
-        onclick: function () { track("map_instagram"); } }, [p.instaCta])
+        onclick: function () { track("map_process"); } }, [p.instaCta])
     ]));
     kids.push(el("div", { class: "sig" }, [
       el("span", { text: "עינת רן אלקיים | סטיילינג · תדמית · מסר חזותי" }),
