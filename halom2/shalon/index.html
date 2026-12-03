@@ -57,6 +57,7 @@ body{background:linear-gradient(180deg,var(--blush) 0%,var(--paper) 46%);min-hei
   color:var(--ink-soft);cursor:pointer;padding:14px 6px;text-decoration:underline;text-underline-offset:4px;
 }
 .hidden{display:none !important;}
+.src-note{font-size:clamp(1.2rem,3.6vw,1.45rem);line-height:1.5;font-weight:600;color:var(--accent);text-align:center;margin:-14px 0 30px;text-wrap:balance;}
 
 /* ═══ מסכי התוצאה ═══ */
 .result-screen{display:flex;flex-direction:column;gap:22px;}
@@ -76,6 +77,8 @@ body{background:linear-gradient(180deg,var(--blush) 0%,var(--paper) 46%);min-hei
 <body>
 <main class="qwrap">
   <div class="sig-top">EINAT RAN ELKAYAM</div>
+  <!-- מ־3.12.2026: מי שהגיעה מדף התהליך (src=tahalich) רואה כאן למה השאלון לפני הקביעה -->
+  <p class="src-note hidden" id="src-note">6 שאלות קצרות, כדי שאדע איזה מסלול להתאים לך, ולאחר מכן נקבע.</p>
 
   <!-- ══════ שאלה אחת בכל פעם ══════ -->
   <div id="quiz">
@@ -168,6 +171,11 @@ var CFG = {
   var picked = [], notes = [];
   var lead = null;
   try { lead = JSON.parse(sessionStorage.getItem('halom-lead') || 'null'); } catch(e) {}
+  /* הגיעה מדף התהליך: המשפט למעלה מחליף את "שש שאלות קצרות." שבפתיחה, כדי שלא יחזור פעמיים */
+  if (new URLSearchParams(location.search).get('src') === 'tahalich') {
+    $('src-note').classList.remove('hidden');
+    $('intro').textContent = $('intro').textContent.replace(/^שש שאלות קצרות\.\s*/, '');
+  }
 
   function render(){
     var q = QUESTIONS[i];
