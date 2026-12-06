@@ -142,3 +142,6 @@ p { margin: 0 0 10px; }
   .swipe.gone { opacity: 0; }
 }
 @media print { .swipe { display: none; } }
+
+/* 6.12.2026: ירידות שורה בטקסט ההצעה לתהליך */
+.offer p { white-space: pre-line; }

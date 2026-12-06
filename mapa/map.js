@@ -158,9 +158,13 @@
     if (!api || !mapId) return;
     try { fetch(api + "?k=click&w=" + what + "&t=" + encodeURIComponent(mapId), { mode: "no-cors", keepalive: true }); } catch (e) {}
   }
-  var wa = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(D.whatsappText);
-  var regularBtn = el("a", { class: "btn", href: wa, target: "_blank", rel: "noopener" }, [D.cta]);
-  regularBtn.addEventListener("click", function () { ping("regular"); });
+  /* מ־3.12.2026: במקום כפתור הוואטסאפ וההטבה לאבחון, הצעה לתהליך עם קישור לדף התהליך */
+  var P = D.process;
+  var regularBtn = el("div", { class: "offer" }, [
+    el("p", { class: "offer-title", text: P.title }),
+    el("p", { text: P.text }),
+    el("a", { class: "btn", href: P.url, target: "_blank", rel: "noopener" }, [P.cta])
+  ]);
   var endBox = el("div", { class: "endbox" }, [regularBtn]);
   root.appendChild(el("section", { class: "row end" }, [
     el("p", { class: "closing", text: D.closing }),
@@ -181,7 +185,7 @@
     window.runClock(clock, endMs, skew, function () { endBox.replaceChildren(regularBtn); });
     endBox.replaceChildren(box);
   }
-  if (api && mapId && /^[0-9a-f]{32}$/.test(mapId)) {
+  if (false && api && mapId && /^[0-9a-f]{32}$/.test(mapId)) {  // ההטבה לאבחון ירדה ב־3.12.2026
     fetch(api + "?o=" + mapId).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.end && j.end > j.now) offerBox(j.end, j.now - Date.now());
     }).catch(function () {});
