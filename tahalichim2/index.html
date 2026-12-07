@@ -58,6 +58,15 @@ p{margin:0;}
 .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);font-family:'Assistant',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.03em;padding:14px 22px;min-height:54px;border:1px solid var(--accent);border-radius:0;text-decoration:none;text-align:center;line-height:1.3;transition:background .2s ease;}
 .cta:hover{background:var(--accent-deep);border-color:var(--accent-deep);}
 .cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.gold{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:14px 18px;min-height:60px;border-radius:8px;text-decoration:none;text-align:center;color:#1A0F08;font-family:'Assistant',sans-serif;overflow:hidden;
+  background:radial-gradient(ellipse 38% 85% at 50% 45%,rgba(255,248,215,.6) 0%,rgba(255,240,195,.25) 45%,rgba(255,240,195,0) 75%) padding-box,linear-gradient(178deg,#F7E7B4 0%,#EBCB86 22%,#D9B064 48%,#C89A4C 70%,#E2C27E 90%,#C79A50 100%) padding-box;
+  border:0;box-shadow:inset 0 0 0 1px rgba(255,246,212,.85),0 10px 26px -12px rgba(60,30,5,.55);transition:transform .25s ease;}
+.gold::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 47%,transparent 62%);transform:translateX(120%);transition:transform .9s ease;}
+.gold:hover{transform:translateY(-1px);}
+.gold:hover::after{transform:translateX(-120%);}
+.gold:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.gold .l1{font-weight:800;font-size:1.02rem;line-height:1.3;letter-spacing:.01em;}
+@media (prefers-reduced-motion:reduce){.gold,.gold::after{transition:none;}}
 
 /* טבלה במחשב */
 .table-sec{padding:20px 0 40px;}
@@ -117,6 +126,8 @@ footer{padding:48px 0 60px;text-align:center;border-top:1px solid var(--rule);}
   .pk{font-size:1.25rem;}
   .pr{font-size:1.7rem;}
   .cmp tfoot .cta{font-size:.88rem;padding:10px 8px;min-height:48px;}
+  .cmp tfoot .gold{padding:10px 8px;min-height:52px;}
+  .cmp tfoot .gold .l1{font-size:.9rem;}
   .top{padding:52px 0 36px;}
   .lede{font-size:1.15rem;}
   .after{padding:20px 0 70px;}
@@ -161,7 +172,7 @@ footer{padding:48px 0 60px;text-align:center;border-top:1px solid var(--rule);}
 <tr><th scope="row">ספר סטיילינג אישי</th><td><span class="no" aria-label="לא כלול">X</span></td><td class="hl"><span class="yes" aria-label="כלול">V</span></td><td><span class="yes" aria-label="כלול">V</span></td></tr>
 <tr><th scope="row">ליווי בוואטסאפ ומעקב יזום</th><td>30 יום</td><td class="hl">60 יום</td><td>90 יום</td></tr>
 </tbody>
-<tfoot><tr><th></th><td><a class="cta" href="https://wa.me/972546443743?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%A0%D7%AA%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D6%BEFoundation.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A1%D7%9B%D7%9D." target="_blank" rel="noopener">בחרתי ב־Foundation</a></td><td class="hl"><a class="cta" href="https://wa.me/972546443743?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%A0%D7%AA%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D6%BETotal%20look.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A1%D7%9B%D7%9D." target="_blank" rel="noopener">בחרתי ב־Total look</a></td><td><a class="cta" href="https://wa.me/972546443743?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%A0%D7%AA%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D6%BEHollywood.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A1%D7%9B%D7%9D." target="_blank" rel="noopener">בחרתי ב־Hollywood</a></td></tr></tfoot>
+<tfoot><tr><th></th><td><a class="gold" href="https://wa.me/972546443743?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%A0%D7%AA%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D6%BEFoundation.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A1%D7%9B%D7%9D." target="_blank" rel="noopener"><span class="l1">בחרתי ב־Foundation</span></a></td><td class="hl"><a class="gold" href="https://wa.me/972546443743?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%A0%D7%AA%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D6%BETotal%20look.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A1%D7%9B%D7%9D." target="_blank" rel="noopener"><span class="l1">בחרתי ב־Total look</span></a></td><td><a class="gold" href="https://wa.me/972546443743?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%A0%D7%AA%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D6%BEHollywood.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A1%D7%9B%D7%9D." target="_blank" rel="noopener"><span class="l1">בחרתי ב־Hollywood</span></a></td></tr></tfoot>
 </table>
     </div>
   </div>
