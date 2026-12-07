@@ -325,3 +325,9 @@ footer{padding:48px 0 60px;text-align:center;}
 .gold .nw{white-space:nowrap;}
 @media (max-width:380px){.gold .nw{white-space:normal;}}
 @media (prefers-reduced-motion:reduce){.gold,.gold::after{transition:none;}}
+
+/* הכפתור הקבוע בתחתית המסך בטלפון, בדף חלום 2 בלבד (בחלום 1 אין לו מחלקת gold) */
+.sticky a.gold{min-height:52px;padding:10px 16px;color:#1A0F08;
+  background:radial-gradient(ellipse 38% 85% at 50% 45%,rgba(255,248,215,.6) 0%,rgba(255,240,195,.25) 45%,rgba(255,240,195,0) 75%) padding-box,linear-gradient(178deg,#F7E7B4 0%,#EBCB86 22%,#D9B064 48%,#C89A4C 70%,#E2C27E 90%,#C79A50 100%) padding-box;
+  box-shadow:inset 0 0 0 1px rgba(255,246,212,.85),0 6px 16px -8px rgba(60,30,5,.5);}
+.sticky a.gold .l1{font-size:1.04rem;}
