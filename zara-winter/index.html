@@ -54,7 +54,7 @@ h2 a{text-decoration:none}
 footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 16px 28px;font-size:13px;color:var(--soft);max-width:1180px;margin:0 auto}
 footer .site{direction:ltr}
 .film{position:relative;margin:34px auto 0;width:min(100%,calc(78vh * 9 / 16));aspect-ratio:9/16;background:#1E1714;overflow:hidden}
-.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film video,.film .ig img{width:100%;height:100%;object-fit:cover;display:block}
 .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,23,20,.12);border:0;padding:0;cursor:pointer;transition:background .3s}
 .play:hover{background:rgba(30,23,20,.22)}
 .play span{width:88px;height:88px;border-radius:50%;background:var(--bordo);box-shadow:0 10px 30px rgba(30,10,14,.35);display:flex;align-items:center;justify-content:center}
@@ -73,8 +73,7 @@ footer .site{direction:ltr}
     <h1>המק״טים מ־ZARA</h1>
     <p class="lead">כל הפריטים ששווים מהסקירה ב־ZARA, <b>סייל חורף</b>. אפשר לצפות כאן בסקירה, ומתחת ללחוץ על כל תמונה כדי להיכנס לפריט באתר של ZARA, או להעתיק את המק״ט ולחפש אותו באפליקציה.</p>
     <div class="film">
-      <video src="video/zara-winter.mp4" poster="video/poster.jpg" playsinline preload="metadata"></video>
-      <button class="play" type="button" aria-label="לצפייה בסקירה"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></button>
+      <a class="ig" href="https://www.instagram.com/reel/DhAmO7Dxj5F/" target="_blank" rel="noopener" aria-label="לצפייה בסקירה באינסטגרם"><img src="video/poster.jpg" alt=""><span class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></span></a>
     </div>
   </header>
   <main class="grid">
@@ -184,14 +183,6 @@ footer .site{direction:ltr}
 </section>
 <footer><span>עינת רן אלקיים | סטיילינג · תדמית · מסר חזותי</span><a class="site" href="https://www.einatran.com">Einatran.com</a></footer>
 <script>
-// one video plays at a time
-var vids = [];
-document.querySelectorAll('.film').forEach(function (f) {
-  var v = f.querySelector('video');
-  vids.push(v);
-  f.querySelector('.play').addEventListener('click', function () { f.classList.add('on'); v.controls = true; v.play(); });
-  v.addEventListener('play', function () { vids.forEach(function (o) { if (o !== v) o.pause(); }); });
-});
 document.querySelectorAll('.sku').forEach(function (b) {
   b.addEventListener('click', function () {
     var t = b.getAttribute('data-sku'), cp = b.querySelector('.cp');
