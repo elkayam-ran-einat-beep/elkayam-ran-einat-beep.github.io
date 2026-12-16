@@ -148,3 +148,10 @@ p { margin: 0 0 10px; }
 
 .zara-links { margin-top: 18px; }
 @media print { .zara-links { display: none; } }
+
+/* 16.12.2026: כפתור הזהב של עינת הוא הכפתור הראשי בכל הדפים (קצה מלוטש על רקע בהיר), בהתאם ל־דף-החלום/style.css */
+.cta, .btn:not(.ghost) { background:radial-gradient(ellipse 38% 85% at 50% 45%,rgba(255,248,215,.6) 0%,rgba(255,240,195,.25) 45%,rgba(255,240,195,0) 75%) padding-box,linear-gradient(178deg,#F7E7B4 0%,#EBCB86 22%,#D9B064 48%,#C89A4C 70%,#E2C27E 90%,#C79A50 100%) padding-box; color: #1A0F08; border: 0; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255,246,212,.85), 0 10px 26px -12px rgba(60,30,5,.55); text-shadow: none; }
+.cta:hover { box-shadow: inset 0 0 0 1px rgba(255,246,212,.85), 0 12px 28px -12px rgba(60,30,5,.6); }
+.cta:active { box-shadow: inset 0 0 0 1px rgba(255,246,212,.85), 0 4px 10px -6px rgba(60,30,5,.5); }
+.cta::after { background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.45) 47%, transparent 62%); }
