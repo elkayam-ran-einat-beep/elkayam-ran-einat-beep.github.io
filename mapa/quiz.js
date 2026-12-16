@@ -215,19 +215,14 @@
     }
     kids.push(el("p", { class: "way", text: p.onTheWay }));
     kids.push(el("p", { class: "spam", text: p.spam }));
-    kids.push(el("div", { class: "insta" }, [
+    kids.push(el("div", { class: "peek-foot" }, [
       el("p", { text: p.zara }),
-      el("a", { class: "cta insta-btn", href: p.zaraUrl, target: "_blank", rel: "noopener",
-        onclick: function () { track("map_zara"); } }, [p.zaraCta])
-    ]));
-    kids.push(el("div", { class: "insta" }, [
-      el("p", { text: p.insta }),
-      el("a", { class: "cta insta-btn", href: p.instaUrl, target: "_blank", rel: "noopener",
-        onclick: function () { track("map_process"); } }, [p.instaCta])
-    ]));
-    kids.push(el("div", { class: "sig" }, [
-      el("span", { text: "עינת רן אלקיים | סטיילינג · תדמית · מסר חזותי" }),
-      el("span", { class: "site", text: "Einatran.com" })
+      el("a", { class: "cta", href: p.zaraUrl, target: "_blank", rel: "noopener",
+        onclick: function () { track("map_zara"); } }, [p.zaraCta]),
+      el("div", { class: "sig" }, [
+        el("span", { text: "עינת רן אלקיים | סטיילינג · תדמית · מסר חזותי" }),
+        el("span", { class: "site", text: "Einatran.com" })
+      ])
     ]));
     return el("section", { class: "peek" }, kids);
   }
