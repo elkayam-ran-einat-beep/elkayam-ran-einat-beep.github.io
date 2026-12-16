@@ -216,6 +216,11 @@
     kids.push(el("p", { class: "way", text: p.onTheWay }));
     kids.push(el("p", { class: "spam", text: p.spam }));
     kids.push(el("div", { class: "insta" }, [
+      el("p", { text: p.zara }),
+      el("a", { class: "cta insta-btn", href: p.zaraUrl, target: "_blank", rel: "noopener",
+        onclick: function () { track("map_zara"); } }, [p.zaraCta])
+    ]));
+    kids.push(el("div", { class: "insta" }, [
       el("p", { text: p.insta }),
       el("a", { class: "cta insta-btn", href: p.instaUrl, target: "_blank", rel: "noopener",
         onclick: function () { track("map_process"); } }, [p.instaCta])
