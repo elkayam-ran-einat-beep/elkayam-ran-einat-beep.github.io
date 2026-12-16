@@ -52,7 +52,7 @@
     var i = Q.intro;
     return el("section", { class: "intro" }, [
       el("h1", { text: i.title }),
-      el("p", { class: "lead", text: i.lead }),
+      el("p", { class: "lead" }, [i.lead + " ", el("strong", { text: i.leadBold })]),
       el("p", { class: "list-title", text: i.listTitle }),
       el("ul", {}, i.list.map(function (t, k) {
         return el("li", {}, [el("span", { class: "n", text: String(k + 1) }), el("span", { text: t })]);
