@@ -169,6 +169,11 @@
   root.appendChild(el("section", { class: "row end" }, [
     el("p", { class: "closing", text: D.closing }),
     endBox,
+    el("div", { class: "offer zara-links" }, [
+      el("p", { class: "offer-title", text: "רוצה את הקישורים של זארה?" }),
+      el("p", { text: "המק״טים, התמונות והמחירים של הפריטים מסקירת סייל החורף, במקום אחד." }),
+      el("a", { class: "btn", href: "https://www.einatran.com/zara-winter/", target: "_blank", rel: "noopener" }, ["לדף הקישורים של זארה"])
+    ]),
     el("button", { class: "pdf", type: "button", id: "pdf" }, ["לשמור את המפה כ־PDF"])
   ]));
 

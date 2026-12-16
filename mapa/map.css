@@ -145,3 +145,6 @@ p { margin: 0 0 10px; }
 
 /* 6.12.2026: ירידות שורה בטקסט ההצעה לתהליך */
 .offer p { white-space: pre-line; }
+
+.zara-links { margin-top: 18px; }
+@media print { .zara-links { display: none; } }
