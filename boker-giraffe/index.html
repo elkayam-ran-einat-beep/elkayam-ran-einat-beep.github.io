@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>אימון הבוקר שלי</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#B7A6EA">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2C1640}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(#B7A6EA,#FFC4B4) fixed;color:var(--ink);font:600 17px/1.4 "Open Sans",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+video{width:100%;height:100%;object-fit:contain;display:block}
+#stage:fullscreen{background:#2C1640}
+#start{position:absolute;inset:0;margin:auto;width:100%;max-width:calc(100dvh*9/16);border:0;padding:6vh 24px 5vh;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;background:url(poster.jpg) center/cover}
+#start[hidden]{display:none}
+h1{font-size:clamp(34px,10.5vw,54px);font-weight:800;line-height:1.05;margin:0 0 8px}
+#go{margin-top:auto;background:var(--ink);color:#fff;font-weight:800;font-size:24px;border-radius:99px;padding:16px 44px;display:flex;gap:14px;align-items:center}
+#start:focus-visible #go{outline:4px solid #fff;outline-offset:3px}
+#msg{min-height:1.4em;margin-top:12px;font-size:15px}
+</style></head><body>
+<div id="stage">
+<video id="v" src="workout.mp4" poster="poster.jpg" preload="metadata" playsinline controls></video>
+<button id="start" type="button">
+<h1 id="t">אימון הבוקר שלי</h1><span id="s">15 תרגילים, דקה לכל אחד</span>
+<span id="go"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 2l18 10L2 22z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><span id="b">מתחילים</span></span>
+<span id="msg" role="status"></span>
+</button></div>
+<script>{
+const $=i=>document.getElementById(i),v=$('v'),st=$('stage');let lock=null;
+const awake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+$('start').addEventListener('click',()=>{
+  $('msg').textContent='טוען את הסרטון…';
+  if(v.ended)v.currentTime=0;
+  const p=v.play();
+  try{const f=st.requestFullscreen&&st.requestFullscreen();if(f)f.catch(()=>{})}catch(e){}
+  awake();
+  p.then(()=>{$('start').hidden=true;$('msg').textContent=''}).catch(()=>{$('msg').textContent='הסרטון לא נטען. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.'});
+});
+v.addEventListener('ended',()=>{
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  if(lock){lock.release().catch(()=>{});lock=null}
+  $('t').textContent='כל הכבוד!';$('s').textContent='סיימת 15 דקות של תנועה';$('b').textContent='עוד פעם';$('start').hidden=false;
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&!v.paused)awake()});
+}</script></body></html>
