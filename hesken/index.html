@@ -19,7 +19,7 @@ h1{font-family:"Heebo",sans-serif;font-weight:200;font-size:38px;line-height:1.2
 .sum{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:18px 2px;margin:0 0 34px}
 .sum h2{font-family:"Heebo",sans-serif;font-weight:300;font-size:21px;margin:0 0 10px;color:var(--bordo)}
 .sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
-.sum dt{font-weight:600}
+.sum dt{font-weight:600;white-space:pre-line}
 .sum dd{margin:0;white-space:pre-line}
 .warn{background:#fff;border:1px solid var(--bordo);padding:14px 16px;margin:0 0 24px;color:var(--bordo)}
 .doc h2{font-family:"Heebo",sans-serif;font-weight:300;font-size:25px;line-height:1.3;margin:42px 0 10px;color:var(--bordo)}
@@ -202,7 +202,7 @@ $("send").disabled = true;
   const tv = String(order.travel || ""), cut = tv.indexOf(OPT);
   const travelText = cut >= 0 ? tv.slice(0, cut).trim() : tv;
   const optText = cut >= 0 ? tv.slice(cut + OPT.length).replace(/^[\s:,]+/, "").trim() : "";
-  const rows = [["שם הלקוחה", order.n], [order.serviceLabel, order.service], ["מועדים", order.dates], ["מקום", order.place], ["מחיר כולל", order.price], ["תוספת נסיעות", travelText], [OPT + " (רשות)", optText]];
+  const rows = [["שם הלקוחה", order.n], [order.serviceLabel, order.service], ["מועדים", order.dates], ["מקום", order.place], ["מחיר כולל", order.price], ["תוספת נסיעות", travelText], ["תוספת לבקשת\nהלקוחה (רשות)", optText]];
   $("sumlist").innerHTML = rows.filter(r => r[1]).map(r => "<dt></dt><dd></dd>").join("");
   const dts = $("sumlist").querySelectorAll("dt"), dds = $("sumlist").querySelectorAll("dd");
   rows.filter(r => r[1]).forEach((r, i) => { dts[i].textContent = r[0]; dds[i].textContent = r[1]; });
