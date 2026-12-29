@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>מרכז הלינקים</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7d1631">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;background:#7d1631;color:#fff;font:18px/1.5 Assistant,Arial,sans-serif;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center}
+h1{margin:0;font-size:34px;line-height:1.1}p{margin:0;max-width:300px}
+img{border-radius:28px;border:1px solid #d6b26a}
+a,button{font:700 18px/1 Assistant,Arial,sans-serif;min-height:52px;min-width:230px;box-sizing:border-box;padding:16px 24px;border-radius:99px;border:1px solid #cda452;text-decoration:none;cursor:pointer}
+button{background:linear-gradient(#e6c98a,#cda452);color:#3d0a18}a{color:#fff}
+[hidden]{display:none}
+</style></head><body>
+<img src="icon-192.png" width="120" height="120" alt="">
+<h1>מרכז הלינקים</h1>
+<button id="add" type="button" hidden>התקנה בטלפון</button>
+<a id="go" href="https://claude.ai/artifact/9jsPj2xnJYH4UgEuiTYgf8">פתיחה</a>
+<p id="how">להתקנה: תפריט שלוש הנקודות בכרום, ואז "הוספה למסך הבית".</p>
+<script>
+{
+const $=i=>document.getElementById(i);let ask=null;
+// From the installed icon: go straight to the link hub, once per launch
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+  $('how').hidden=true;
+  if(!sessionStorage.getItem('went')){sessionStorage.setItem('went','1');location.href=$('go').href}
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('add').hidden=false;$('how').hidden=true});
+$('add').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('add').hidden=true};
+addEventListener('appinstalled',()=>{$('add').hidden=true;$('how').hidden=false;$('how').textContent='הותקן. אפשר לפתוח מהאייקון במסך הבית.'});
+}
+</script></body></html>
