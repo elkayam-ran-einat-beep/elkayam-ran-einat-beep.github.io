@@ -51,7 +51,7 @@ async function open(K){
  $('gate-css').remove();const st=document.createElement('style');st.textContent=app.css;document.head.append(st);
  document.title=app.title;document.body.innerHTML=app.html;
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
- const sc=document.createElement('script');sc.textContent=app.js;document.body.append(sc);scan();
+ const sc=document.createElement('script');sc.textContent=app.js.replaceAll(' &amp; ',' & ');document.body.append(sc);scan();
 }
 const gate=()=>{$('gate').removeAttribute('data-wait')};
 $('show').onchange=()=>$('pw').type=$('show').checked?'text':'password';
