@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>ספר הסטייל שלי</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="הסטייל שלי">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6E1F2C">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Heebo:wght@300;400;500&family=Oswald:wght@500&display=swap">
+<style id="gate-css">
+*{box-sizing:border-box}body{margin:0;background:#6E1F2C;color:#fff;font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif}
+#gate{min-height:100svh;max-width:440px;margin:auto;padding:calc(36px + env(safe-area-inset-top,0px)) 24px 36px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+#gate[data-wait]{visibility:hidden}
+#gate>img{width:88px;border-radius:20px;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
+#gate h1{font:300 38px/1.15 Heebo,Arial,sans-serif;margin:8px 0 0}#gate p{margin:0}
+#gate form{display:grid;gap:10px}#gate label{font-weight:600}
+#gate input{font:20px Assistant,Arial,sans-serif;width:100%;min-height:54px;padding:8px 14px;border:0;border-radius:0;background:#FBFAF8;color:#241A17;direction:ltr;text-align:center}
+#gate form button{font:18px Assistant,Arial,sans-serif;min-height:58px;cursor:pointer;position:relative;overflow:hidden;border:0;border-radius:8px;color:#1A0F08;font-weight:800;letter-spacing:.01em;background:radial-gradient(ellipse 38% 85% at 50% 45%,rgba(255,248,215,.6) 0%,rgba(255,240,195,.25) 45%,rgba(255,240,195,0) 75%),linear-gradient(178deg,#F7E7B4 0%,#EBCB86 22%,#D9B064 48%,#C89A4C 70%,#E2C27E 90%,#C79A50 100%);box-shadow:inset 0 0 0 1px rgba(255,246,212,.85),0 10px 26px -12px rgba(60,30,5,.55);transition:transform .25s ease}#gate form button::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 47%,transparent 62%);transform:translateX(120%);transition:transform .9s ease}#gate form button:hover::after{transform:translateX(-120%)}@media (prefers-reduced-motion:reduce){#gate form button,#gate form button::after{transition:none}}
+#gate button:disabled{opacity:.6}#gate :focus-visible{outline:3px solid #fff;outline-offset:3px}
+#err{min-height:1.6em}#how{border-top:1px solid #ffffff40;padding-top:16px}#how h2{font:400 21px Heebo,Arial,sans-serif;margin:0 0 6px}#how ol{margin:0;padding-inline-start:22px}
+</style></head><body>
+<section id="gate" data-wait>
+<img src="icon-192.png" alt="">
+<h1>ספר הסטייל שלך</h1>
+<form id="pf"><label for="pw">הסיסמה שקיבלת מעינת</label>
+<input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+<label style="font-weight:400;display:flex;gap:8px;align-items:center;min-height:44px"><input id="show" type="checkbox" style="width:22px;min-height:22px">להציג את הסיסמה</label>
+<button id="go">כניסה לספר</button></form><p id="err" role="alert"></p>
+<div id="how" hidden><h2>קודם מוסיפים אייקון למסך הבית</h2><ol id="steps"></ol><p style="margin-top:10px">אחר כך פותחות מהאייקון ומקלידות את הסיסמה פעם אחת.</p></div>
+</section>
+<script>{
+// הספר והתמונות מוצפנים (AES-256). בלי הסיסמה אין כאן שום תוכן קריא.
+const $=i=>document.getElementById(i),DB='sefer:'+location.pathname.replace(/index\.html$/,'');
+const store=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{ok(q.result);r.result.close()};t.onerror=()=>no(t.error)}});
+const bin=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error('net');return new Uint8Array(await r.arrayBuffer())};
+const dec=async(k,b)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12)));
+const imp=(raw,x)=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,x||['decrypt']);
+const norm=s=>s.trim().toLowerCase().replace(/[\s\-\u2010-\u2015]/g,'');
+async function unlock(pw){const b=await bin('key.bin'),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(pw)),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.subarray(0,16),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const raw=await dec(k,b.subarray(16));return{book:await imp(raw.subarray(0,32)),ups:await imp(raw.subarray(32,64))}}
+const TYPE={jpg:'image/jpeg',webp:'image/webp',png:'image/png',mp4:'video/mp4'},urls={};
+async function open(K){
+ const app=JSON.parse(new TextDecoder().decode(await dec(K.book,await bin('book.bin'))));
+ const url=n=>urls[n]??=(async()=>{const up=n.startsWith('u/'),b=await dec(up?K.ups:K.book,await bin(n+'.bin'));return URL.createObjectURL(new Blob([b],{type:TYPE[n.split('.').pop()]}))})().catch(e=>{delete urls[n];throw e});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const m=e.target;io.unobserve(m);url(m.dataset.i).then(u=>m.src=u).catch(()=>{})}),{rootMargin:'500px'});
+ const scan=()=>document.querySelectorAll('[data-i]:not([data-on])').forEach(m=>{m.dataset.on=1;io.observe(m)});
+ window.SITE={updates:async()=>JSON.parse(new TextDecoder().decode(await dec(K.ups,await bin('updates.bin')))),forget:async()=>{await store('readwrite',s=>s.clear()).catch(()=>{});location.hash='';location.reload()}};
+ $('gate-css').remove();const st=document.createElement('style');st.textContent=app.css;document.head.append(st);
+ document.title=app.title;document.body.innerHTML=app.html;
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+ const sc=document.createElement('script');sc.textContent=app.js;document.body.append(sc);scan();
+}
+const gate=()=>{$('gate').removeAttribute('data-wait')};
+$('show').onchange=()=>$('pw').type=$('show').checked?'text':'password';
+$('pf').addEventListener('submit',async e=>{e.preventDefault();if(!$('pw').value.trim())return;const g=$('go');g.disabled=true;g.textContent='פותחת…';$('err').textContent='';
+ try{const K=await unlock($('pw').value);await store('readwrite',s=>s.put(K,'k')).catch(()=>{});await open(K)}
+ catch(x){$('err').textContent=x?.name=='OperationError'?'הסיסמה לא נכונה. כדאי לבדוק ולנסות שוב.':'הספר לא נטען. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.';g.disabled=false;g.textContent='כניסה לספר'}});
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!app&&(ios||/Android/.test(navigator.userAgent))){$('how').hidden=false;$('steps').innerHTML=(ios?['פותחות את הקישור בספארי','לוחצות על כפתור השיתוף','בוחרות "הוספה למסך הבית"']:['פותחות את הקישור בכרום','לוחצות על שלוש הנקודות','בוחרות "הוספה למסך הבית"']).map(t=>`<li>${t}</li>`).join('')}
+store('readonly',s=>s.get('k')).then(K=>K?open(K).catch(async e=>{if(e?.name=='OperationError')await store('readwrite',s=>s.clear()).catch(()=>{});else $('err').textContent='הספר לא נטען. כדאי לבדוק את החיבור ולפתוח שוב.';gate()}):gate()).catch(gate);
+}</script></body></html>
